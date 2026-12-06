@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Editar tarefa – Pauta{% endblock %}
+{% block conteudo %}
+<section class="auth auth--larga">
+  <h1>Editar tarefa</h1>
+  <form method="post" class="formulario">
+    {{ campo_csrf() }}
+    <label for="titulo">Título</label>
+    <input id="titulo" name="titulo" type="text" maxlength="120" value="{{ valores.titulo }}" required autofocus>
+
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" name="descricao" rows="4" maxlength="500">{{ valores.descricao }}</textarea>
+
+    <div class="formulario__par">
+      <div class="campo">
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade" name="prioridade">
+          {% for chave, rotulo in prioridades.items() %}
+            <option value="{{ chave }}" {% if valores.prioridade == chave %}selected{% endif %}>{{ rotulo }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="campo">
+        <label for="prazo">Prazo</label>
+        <input id="prazo" name="prazo" type="date" value="{{ valores.prazo or '' }}">
+      </div>
+    </div>
+
+    <div class="formulario__acoes">
+      <button class="botao" type="submit">Salvar alterações</button>
+      <a class="link" href="{{ url_for('tarefas.index') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

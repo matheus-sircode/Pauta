@@ -1,0 +1,32 @@
+{% macro item(t, proximo, hoje_iso) %}
+<li class="tarefa tarefa--{{ t.prioridade }}{% if t.concluida %} tarefa--feita{% endif %}">
+  <form class="tarefa__marcar" method="post" action="{{ url_for('tarefas.alternar', tarefa_id=t.id) }}">
+    {{ campo_csrf() }}
+    <input type="hidden" name="proximo" value="{{ proximo }}">
+    <button class="marcador" type="submit"
+            aria-label="{{ 'Reabrir' if t.concluida else 'Concluir' }} a tarefa: {{ t.titulo }}"></button>
+  </form>
+
+  <div class="tarefa__corpo">
+    <p class="tarefa__titulo">{{ t.titulo }}</p>
+    {% if t.descricao %}<p class="tarefa__descricao">{{ t.descricao }}</p>{% endif %}
+    <p class="tarefa__meta">
+      <span class="etiqueta etiqueta--{{ t.prioridade }}">Prioridade {{ t.prioridade|rotulo_prioridade }}</span>
+      {% if t.prazo %}
+        <time datetime="{{ t.prazo }}" class="prazo{% if not t.concluida and t.prazo < hoje_iso %} prazo--atrasado{% endif %}">
+          Prazo: {{ t.prazo|prazo }}
+        </time>
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="tarefa__acoes">
+    <a class="acao" href="{{ url_for('tarefas.editar', tarefa_id=t.id) }}">Editar<span class="so-leitor"> {{ t.titulo }}</span></a>
+    <form method="post" action="{{ url_for('tarefas.excluir', tarefa_id=t.id) }}" data-confirmar="Excluir esta tarefa? Isso não pode ser desfeito.">
+      {{ campo_csrf() }}
+      <input type="hidden" name="proximo" value="{{ proximo }}">
+      <button class="acao acao--perigo" type="submit">Excluir<span class="so-leitor"> {{ t.titulo }}</span></button>
+    </form>
+  </div>
+</li>
+{% endmacro %}

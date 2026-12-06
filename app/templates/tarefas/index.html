@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "tarefas/_item.html" import item %}
+{% block titulo %}Suas tarefas – Pauta{% endblock %}
+
+{% block conteudo %}
+{% set proximo = request.full_path %}
+
+<section class="cabecalho">
+  <h1>Suas tarefas</h1>
+  <p class="resumo">
+    {% if resumo.total == 0 %}
+      Nenhuma tarefa ainda.
+    {% else %}
+      {{ resumo.abertas|contar("aberta", "abertas") }}{% if resumo.atrasadas %}, <strong class="resumo__alerta">{{ resumo.atrasadas|contar("atrasada", "atrasadas") }}</strong>{% endif %}, {{ resumo.concluidas|contar("concluída", "concluídas") }}.
+    {% endif %}
+  </p>
+</section>
+
+<form class="adicionar" method="post" action="{{ url_for('tarefas.criar') }}">
+  {{ campo_csrf() }}
+  <div class="adicionar__linha">
+    <div class="campo campo--titulo">
+      <label for="titulo">Nova tarefa</label>
+      <input id="titulo" name="titulo" type="text" maxlength="120" placeholder="O que precisa ser feito?" autocomplete="off" required>
+    </div>
+    <div class="campo">
+      <label for="prazo">Prazo</label>
+      <input id="prazo" name="prazo" type="date">
+    </div>
+    <div class="campo">
+      <label for="prioridade">Prioridade</label>
+      <select id="prioridade" name="prioridade">
+        {% for chave, rotulo in prioridades.items() %}
+          <option value="{{ chave }}" {% if chave == 'media' %}selected{% endif %}>{{ rotulo }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="botao" type="submit">Adicionar tarefa</button>
+  </div>
+  <details class="adicionar__detalhes">
+    <summary>Adicionar descrição</summary>
+    <label class="so-leitor" for="descricao">Descrição</label>
+    <textarea id="descricao" name="descricao" rows="3" maxlength="500" placeholder="Detalhes, links, o que falta fazer…"></textarea>
+  </details>
+</form>
+
+<nav class="abas" aria-label="Status das tarefas">
+  {% for chave, rotulo in status_opcoes.items() %}
+    <a href="{{ url_for('tarefas.index', status=chave, prioridade=filtros.prioridade or None, q=filtros.q or None, ordem=filtros.ordem) }}"
+       {% if filtros.status == chave %}aria-current="page"{% endif %}>{{ rotulo }}</a>
+  {% endfor %}
+</nav>
+
+<form class="filtros" method="get" action="{{ url_for('tarefas.index') }}">
+  <input type="hidden" name="status" value="{{ filtros.status }}">
+  <div class="campo campo--busca">
+    <label for="q">Buscar</label>
+    <input id="q" name="q" type="search" value="{{ filtros.q }}" maxlength="80" placeholder="Título ou descrição">
+  </div>
+  <div class="campo">
+    <label for="filtro-prioridade">Prioridade</label>
+    <select id="filtro-prioridade" name="prioridade">
+      <option value="">Todas</option>
+      {% for chave, rotulo in prioridades.items() %}
+        <option value="{{ chave }}" {% if filtros.prioridade == chave %}selected{% endif %}>{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="campo">
+    <label for="ordem">Ordenar por</label>
+    <select id="ordem" name="ordem">
+      {% for chave, rotulo in ordens.items() %}
+        <option value="{{ chave }}" {% if filtros.ordem == chave %}selected{% endif %}>{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="botao botao--secundario" type="submit">Filtrar</button>
+  {% if filtros_ativos %}
+    <a class="link" href="{{ url_for('tarefas.index', status=filtros.status) }}">Limpar filtros</a>
+  {% endif %}
+</form>
+
+{% if tarefas %}
+  {% if grupos %}
+    {% for grupo in grupos %}
+      <section class="grupo grupo--{{ grupo.chave }}" aria-labelledby="grupo-{{ grupo.chave }}">
+        <h2 id="grupo-{{ grupo.chave }}">{{ grupo.titulo }} <span class="grupo__contagem">{{ grupo.itens|length }}</span></h2>
+        <ul class="lista">
+          {% for t in grupo.itens %}{{ item(t, proximo, hoje_iso) }}{% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  {% else %}
+    <section class="grupo">
+      <ul class="lista">
+        {% for t in tarefas %}{{ item(t, proximo, hoje_iso) }}{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% else %}
+  <p class="vazio">
+    {% if filtros_ativos %}
+      Nenhuma tarefa encontrada com esses filtros. Tente outra busca ou limpe os filtros.
+    {% elif filtros.status == 'concluidas' %}
+      Você ainda não concluiu nenhuma tarefa.
+    {% else %}
+      Nada pendente por aqui. Adicione uma tarefa no campo acima.
+    {% endif %}
+  </p>
+{% endif %}
+
+{% if filtros.status == 'concluidas' and tarefas %}
+  <form class="limpar" method="post" action="{{ url_for('tarefas.limpar_concluidas') }}" data-confirmar="Excluir todas as tarefas concluídas? Isso não pode ser desfeito.">
+    {{ campo_csrf() }}
+    <button class="acao acao--perigo" type="submit">Excluir todas as concluídas</button>
+  </form>
+{% endif %}
+{% endblock %}
