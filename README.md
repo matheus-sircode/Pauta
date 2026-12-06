@@ -36,7 +36,7 @@ Cada pessoa cria a própria conta e vê só as próprias tarefas. As tarefas abe
 Pré-requisito: Python 3.10 ou superior e Git.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/pauta.git
+git clone https://github.com/matheus-sircode/pauta.git
 cd pauta
 
 # Ambiente virtual
