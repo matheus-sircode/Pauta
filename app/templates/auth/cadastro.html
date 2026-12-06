@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta – Pauta{% endblock %}
+{% block conteudo %}
+<section class="auth">
+  <h1>Criar conta</h1>
+  <p class="auth__texto">Leva menos de um minuto.</p>
+  <form method="post" class="formulario">
+    {{ campo_csrf() }}
+    <label for="nome_usuario">Nome de usuário</label>
+    <input id="nome_usuario" name="nome_usuario" type="text" value="{{ nome }}" minlength="3" maxlength="30"
+           pattern="[A-Za-z0-9_.\-]+" autocomplete="username" required autofocus>
+    <small>De 3 a 30 caracteres: letras, números, ponto, hífen ou sublinhado.</small>
+
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+    <small>Pelo menos 8 caracteres.</small>
+
+    <label for="confirmacao">Repita a senha</label>
+    <input id="confirmacao" name="confirmacao" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+
+    <button class="botao" type="submit">Criar conta</button>
+  </form>
+  <p class="auth__rodape">Já tem conta? <a href="{{ url_for('auth.entrar') }}">Entrar</a></p>
+</section>
+{% endblock %}
