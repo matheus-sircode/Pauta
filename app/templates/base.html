@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Pauta{% endblock %}</title>
+  <meta name="description" content="Pauta é um gerenciador de tarefas simples, com prazos, prioridades e filtros.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232744F0'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="{{ url_for('tarefas.index') }}">Pauta</a>
+    <nav class="topo__nav" aria-label="Conta">
+      {% if g.usuario %}
+        <span class="topo__usuario">{{ g.usuario.nome_usuario }}</span>
+        <form method="post" action="{{ url_for('auth.sair') }}">
+          {{ campo_csrf() }}
+          <button class="link" type="submit">Sair</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.entrar') }}">Entrar</a>
+        <a href="{{ url_for('auth.cadastro') }}">Criar conta</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+      <p class="aviso aviso--{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</p>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
