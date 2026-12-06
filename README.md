@@ -4,6 +4,10 @@ Gerenciador de tarefas com login, prazos, prioridades e filtros. Feito com **Pyt
 
 Cada pessoa cria a própria conta e vê só as próprias tarefas. As tarefas abertas aparecem agrupadas por prazo (atrasadas, hoje, próximas e sem prazo), com a prioridade indicada por cor e por texto.
 
+**Demonstração online:** https://pauta-cpoz.onrender.com
+
+O site roda no plano gratuito do Render: se ficar parado, o primeiro acesso pode levar cerca de um minuto para acordar, e os dados de teste podem ser apagados quando o serviço reinicia.
+
 ## Telas
 
 ![Lista de tarefas, com filtros e agrupamento por prazo](docs/tela-principal.png)
