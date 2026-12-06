@@ -4,10 +4,13 @@ Gerenciador de tarefas com login, prazos, prioridades e filtros. Feito com **Pyt
 
 Cada pessoa cria a própria conta e vê só as próprias tarefas. As tarefas abertas aparecem agrupadas por prazo (atrasadas, hoje, próximas e sem prazo), com a prioridade indicada por cor e por texto.
 
-<!-- Depois de rodar o projeto, tire prints e coloque em docs/ (por exemplo docs/tela-principal.png).
-     Então descomente a linha abaixo:
-![Tela principal da Pauta](docs/tela-principal.png)
--->
+## Telas
+
+![Lista de tarefas, com filtros e agrupamento por prazo](docs/tela-principal.png)
+
+| Edição de tarefa | Login |
+|---|---|
+| ![Tela de edição de tarefa](docs/tela-editar.png) | ![Tela de login](docs/tela-login.png) |
 
 ## Funcionalidades
 
