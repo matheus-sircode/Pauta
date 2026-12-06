@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+
+# Segredos e configuração local
+.env
+
+# Banco de dados local (criado automaticamente em instance/)
+instance/
+*.sqlite
+*.db
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
